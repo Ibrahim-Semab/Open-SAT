@@ -213,13 +213,13 @@
       const e = map.get(key) || { name: key, n: 0, sec: 0 };
       e.n++; e.sec += r.seconds; map.set(key, e);
     });
-    const list = [...map.values()].map(e => ({ ...e, avg: e.sec / e.n })).sort((a, b) => b.avg - a.avg).slice(0, 5);
+    const list = [...map.values()].map(e => ({ ...e, avg: e.sec / e.n })).filter(e => e.avg > target).sort((a, b) => b.avg - a.avg).slice(0, 5);
     const overall = rows.reduce((n, r) => n + r.seconds, 0) / rows.length;
     const scale = Math.max(target * 1.25, ...list.map(e => e.avg)) * 1.05, tp = 100 * target / scale;
     return '<section class="adv-card"><div class="adv-time-head"><h2>' + name + '</h2><span class="adv-time-avg ' +
       (overall > target * 1.15 ? 'slow' : 'ok') + '"><b>' + fmt(overall) + '</b> avg</span></div>' +
-      '<div class="adv-time-list">' + list.map(e => {
-        const slow = e.avg > target * 1.15;
+      '<div class="adv-time-list">' + (list.length ? '' : '<p class="adv-empty">No question type ran over the target pace.</p>') + list.map(e => {
+        const slow = e.avg > target * 1.15; // over target = listed; red when clearly over
         return '<div class="adv-trow"><div class="adv-trow-head"><span>' + esc(e.name) + '</span><b class="' + (slow ? 'slow' : '') + '">' +
           fmt(e.avg) + '</b></div><div class="adv-ttrack"><i class="' + (slow ? 'slow' : 'ok') + '" style="width:' + (100 * e.avg / scale).toFixed(1) +
           '%"></i><u style="left:' + tp.toFixed(1) + '%"></u></div></div>';
