@@ -153,3 +153,11 @@ Rebuilt tables
 bank/tables.js (window.TBL) holds tables redrawn as HTML in place of blurry scans, keyed by the figure hash in
 the question's ⟦f:HASH:W:H⟧ token; tokImg() renders the HTML table when the hash is listed, else the image.
 Rebuilt so far: 5a1a2833e328, 7d7e3b3ad176, 3c7ba71f11d2, deda3c8897d7, 1a5414b3a176 (values checked against answer keys).
+
+Redrawn figures (SVG)
+---------------------
+Blurry scans can be replaced by vector redraws: tools/svgfig/lib.py (pchart/chart helpers, specs in specs_*.py,
+sheet() makes an original | redraw | overlay check image) -> `python3 -c "import specs_t1; from lib import build; build()"`
+in tools/svgfig writes bank/svgs.js (window.SVGF, keyed by figure hash like bank/tables.js). tokImg() prefers SVGF,
+then TBL, then the image. Specs are written in the scan's own pixel space so the overlay can be checked by eye.
+Done: ec49e7aa2498 0dfdbc62cc49 756a2cfee762 ba331fdabb72 52e785daa811 a2ebf201ac58.
