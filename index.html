@@ -257,7 +257,7 @@ svg{display:block}
 .cell.rg{background:var(--good);border-color:var(--good);color:#fff}
 .cell.rb2{background:var(--bad);border-color:var(--bad);color:#fff}
 .cell.ru{border-style:dashed;color:var(--ink2)}
-.resacts{display:flex;gap:12px;margin:10px 0 0;flex-wrap:wrap}
+.resacts{display:flex;gap:12px;margin:10px 0 0;flex-wrap:wrap;position:sticky;bottom:0;z-index:5;padding:12px 0;background:linear-gradient(to bottom,transparent,var(--bg) 35%);justify-content:flex-end}
 .rv{width:min(1100px,100%);margin:0 auto}
 .rv .info{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;font-size:13.5px;color:var(--ink2)}
 .rv .chip{border:1px solid var(--line);border-radius:14px;padding:2px 12px;font-weight:600}
@@ -1176,7 +1176,7 @@ document.addEventListener('click',e=>{
 addEventListener('beforeunload',save);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closePops();closeModal()}
+  if(e.key==='Escape'){const o=document.querySelector('#ov .pop,.modal'),b=document.querySelector('.resacts [data-a="home"]');closePops();closeModal();if(!o&&b)b.click()}
   // answer choices are divs (so their text can be selected); keep them keyboard-operable
   else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('choice')&&e.target.dataset.a==='pick'){
     e.preventDefault();A.pick(e.target);
