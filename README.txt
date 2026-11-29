@@ -160,4 +160,4 @@ Blurry scans can be replaced by vector redraws: tools/svgfig/lib.py (pchart/char
 sheet() makes an original | redraw | overlay check image) -> `python3 -c "import specs_t1; from lib import build; build()"`
 in tools/svgfig writes bank/svgs.js (window.SVGF, keyed by figure hash like bank/tables.js). tokImg() prefers SVGF,
 then TBL, then the image. Specs are written in the scan's own pixel space so the overlay can be checked by eye.
-Done: ec49e7aa2498 0dfdbc62cc49 756a2cfee762 ba331fdabb72 52e785daa811 a2ebf201ac58.
+Done: every figure listed in bank/svgs.js (see its keys); specs are in tools/svgfig/specs_*.py.

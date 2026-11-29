@@ -128,7 +128,7 @@ def sheet(hs,path,d=None):
         b=p.chromium.launch();pg=b.new_page(viewport={'width':1500,'height':800});pg.goto('file:///tmp/w/sheet.html');pg.wait_for_timeout(300);pg.screenshot(path=path,full_page=True);b.close()
 
 def pchart(h,ox,oy,sx,sy,clip=None,xg=1,yg=1,xl=(),yl=(),lines=(),segs=(),pts=(),curves=(),polys=(),texts=(),ptexts=(),axes_=True,boxed=False,
-           gc='#8a8f95',gw=.8,lw=2,ptr=3,ax_x=None,ax_y=None,arrows=True,xfmt=None,yfmt=None,lbl=11,ylpos=None,xlpos=None,tick=3,extra=''):
+           gc='#8a8f95',gw=.8,lw=2,psegs=(),ptr=3,ax_x=None,ax_y=None,arrows=True,xfmt=None,yfmt=None,lbl=11,ylpos=None,xlpos=None,tick=3,extra=''):
     """Chart in the scan's own pixel space. origin (ox,oy) px, sx/sy px per unit (y grows upward in data space)."""
     W,H=img(h).size
     x0,y0,x1,y1=clip or (0,0,W,H)
@@ -148,6 +148,7 @@ def pchart(h,ox,oy,sx,sy,clip=None,xg=1,yg=1,xl=(),yl=(),lines=(),segs=(),pts=()
         t=1000;dx,dy=d-a,e-c;n=(dx*dx+dy*dy)**.5
         inner+=line(X(a-dx/n*t),Y(c-dy/n*t),X(d+dx/n*t),Y(e+dy/n*t),lw)
     for (a,c,d,e) in segs:inner+=line(X(a),Y(c),X(d),Y(e),lw,extra='stroke-linecap="round"')
+    for (a,c,d,e) in psegs:inner+=line(a,c,d,e,lw,extra='stroke-linecap="round"')
     for P,kw in polys:inner+=poly([(X(a),Y(c)) for a,c in P],**({'w':lw}|kw))
     for f,lo,hi,n in curves:inner+=poly([(X(lo+(hi-lo)*i/n),Y(f(lo+(hi-lo)*i/n))) for i in range(n+1)],lw)
     for (x,y) in pts:inner+=dot(X(x),Y(y),ptr)
