@@ -43,3 +43,21 @@ def _():return pchart('f7b2da966c27',180,206,36.8,1.465,clip=(0,50,383,262),xg=1
 @fig('56e04844cf20')
 def _():return pchart('56e04844cf20',120.8,159.5,12,12,clip=(0,30,268,278),xg=2,yg=2,xl=(-8,-4,4,8),yl=(-8,-4,4,8),curves=[(lambda x:x*x+4,-2.4,2.4,50)],
   ptexts=[(110,173,'O',11,'end'),(262,165,ital('x'),13),(130,40,ital('y'),13,'start')],lw=2.2)
+
+@fig('98ce965f012c')
+def _():return cub('98ce965f012c',lambda x:x**3+1,[]).replace('','') if False else pchart('98ce965f012c',122.5,162,24.6,23.8,clip=(0,30,273,284),xg=1,yg=1,curves=[(lambda x:x**3+1,-1.8,1.55,60)],xl=(-4,4),yl=(-4,4),ptexts=[(112,174,'O',11,'end'),(268,168,ital('x'),13),(132,40,ital('y'),13,'start')],lw=2.2)
+@fig('c9b4f15485ef')
+def _():return pchart('c9b4f15485ef',123.5,162,24.6,23.8,clip=(0,30,273,284),xg=1,yg=1,curves=[(lambda x:3.2*x**3,-1.18,1.13,60)],xl=(-4,4),yl=(-4,4),ptexts=[(113,174,'O',11,'end'),(268,168,ital('x'),13),(133,40,ital('y'),13,'start')],lw=2.2)
+@fig('3bdfe3b2f074')
+def _():return pchart('3bdfe3b2f074',178,207.5,36.9,1.45,clip=(0,50,383,262),xg=1,yg=25,xl=(-4,-3,-2,-1,1,2,3,4),yl=(-25,25,50,75,100),
+  curves=[(lambda x:2*3.8**x,-4.8,2.98,90)],ptexts=[(170,222,'O',11,'end'),(372,211,ital('x'),13),(188,45,ital('y'),13,'start')])
+@fig('f8a08a61ac8b')
+def _():return pchart('f8a08a61ac8b',180,208.5,36.8,1.45,clip=(0,50,383,262),xg=1,yg=25,xl=(-4,-3,-2,-1,1,2,3,4),yl=(-25,25,50,75,100),
+  curves=[(lambda x:2*4.1**(-x),-2.85,4.8,90)],ptexts=[(172,222,'O',11,'end'),(372,211,ital('x'),13),(190,45,ital('y'),13,'start')])
+def par(h,ox,f,lo,hi):
+    return pchart(h,ox,160,11.75,11.6,clip=(0,30,268,278),xg=2,yg=2,xl=(-8,-4,4,8),yl=(-8,-4,4,8),curves=[(f,lo,hi,60)],
+      ptexts=[(ox-10,173,'O',11,'end'),(262,166,ital('x'),13),(ox+9,40,ital('y'),13,'start')],lw=2.2)
+@fig('2390937d6f71')
+def _():return par('2390937d6f71',123,lambda x:(x+4)**2,-7.1,-0.9)
+@fig('af7625705d9e')
+def _():return par('af7625705d9e',123,lambda x:(x-4)**2,0.9,7.1)
