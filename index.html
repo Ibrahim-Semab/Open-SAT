@@ -69,6 +69,7 @@ svg{display:block}
 .stem>.crop{margin:0 0 1em}
 .mi{display:inline-block;max-width:none;margin:0 .06em;user-select:none;-webkit-user-drag:none}
 .mf{display:block;max-width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.tbl{display:inline-block;max-width:100%;font-family:inherit;color:var(--ink);text-align:center}.tbl caption{caption-side:top;font-weight:600;margin-bottom:.45em;text-align:center}.tbl table{border-collapse:collapse;font-size:.95em;margin:0 auto}.tbl th,.tbl td{border:1.5px solid var(--ink);padding:.3em .9em;white-space:nowrap}.tbl th{font-weight:600}.tbl td:first-child{text-align:left}
 .stem .fig{margin:.15em 0 1em;text-align:center}.stem .fig .mf{margin:0 auto}
 .choice .ct .mf{margin:0}
 .stem u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
@@ -318,6 +319,7 @@ svg{display:block}
 <div id="app"></div>
 <div id="ov"></div>
 <script src="bank/meta.js"></script>
+<script src="bank/tables.js"></script>
 <script>
 /* Explanations: text + equation pieces from bank/rat.js (lazy); falls back to the old screenshot */
 let RATLOAD=null;
@@ -648,9 +650,11 @@ function blockCrop(q,rows,key,hl){          // full-width crop of the given rows
 }
 /* Pictures cut from the original PDFs are written into the text as tokens:
    ⟦i:HASH:HEIGHT_EM:VALIGN_EM⟧ inline equation (bank/m)   ⟦f:HASH:WIDTH_EM:HEIGHT_EM⟧ figure or table (bank/f) */
+const tblHTML=(d,w)=>`<span class="tbl"><table>${d.t?`<caption>${d.t}</caption>`:''}<thead><tr>${d.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${d.r.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></span>`;
 const TK=/⟦([if]):([0-9a-f]+):(-?[\d.]+):(-?[\d.]+)⟧/g;
 const tokImg=(k,h,a,b)=>k==='i'
   ?`<img class="mi" src="bank/m/${h}.webp" alt="" draggable="false" style="height:${a}em;vertical-align:${b}em">`
+  :(window.TBL&&TBL[h])?tblHTML(TBL[h],a)
   :`<img class="mf" src="bank/f/${h}.webp" alt="" draggable="false" style="width:${a}em;aspect-ratio:${a}/${b}">`;
 const tokUrls=q=>{const u=[],all=[...(q.P||[]),q.PR||'',...(q.o||[]).filter(o=>typeof o==='string')].join('');
   for(const m of all.matchAll(TK))u.push(`bank/${m[1]==='i'?'m':'f'}/${m[2]}.webp`);return u};

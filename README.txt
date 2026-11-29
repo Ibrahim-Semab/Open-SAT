@@ -147,3 +147,9 @@ Input: digits . / and a leading - only; one decimal point or one slash (never bo
 matches a stored key, equals the value (any equivalent fraction/decimal that fits), or - for a decimal that
 cannot fit - has exactly four digits (College Board: truncate or round at the fourth digit; a lone leading 0 does not count). Shorter or longer approximations are wrong, e.g. -0.326 for -49/150.
 Not yet done: SPR directions panel, invalid flag in the preview, interval keys for "any value in range" questions.
+
+Rebuilt tables
+--------------
+bank/tables.js (window.TBL) holds tables redrawn as HTML in place of blurry scans, keyed by the figure hash in
+the question's ⟦f:HASH:W:H⟧ token; tokImg() renders the HTML table when the hash is listed, else the image.
+Rebuilt so far: 5a1a2833e328, 7d7e3b3ad176, 3c7ba71f11d2, deda3c8897d7, 1a5414b3a176 (values checked against answer keys).
