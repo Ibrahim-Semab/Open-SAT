@@ -42,7 +42,7 @@ def svg(h,body,W=None,H=None):
 def line(x1,y1,x2,y2,w=1,c=INK,extra=''):return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{c}" stroke-width="{w}" {extra}/>'
 def text(x,y,t,size=11,anchor='middle',style='',rot=None):
     tr=f' transform="rotate({rot} {x:.1f} {y:.1f})"' if rot else ''
-    return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" font-family="Georgia,serif" fill="{INK}" {style}{tr}>{t}</text>'
+    return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" font-family="Georgia,serif" fill="{INK}" {('style="'+style+'"') if style else ''}{tr}>{t}</text>'
 def grid(x0,x1,y0,y1,xs,ys,c='#9aa',w=.6):
     """xs, ys: lists of pixel positions of vertical/horizontal grid lines"""
     return ''.join(line(x,y0,x,y1,w,c) for x in xs)+''.join(line(x0,y,x1,y,w,c) for y in ys)
@@ -130,7 +130,7 @@ def sheet(hs,path,d=None):
                 f'<img src="{u}" style="width:{w}px"><div style="width:{w}px">{sv}</div>'
                 f'<div style="position:relative;width:{w}px"><img src="{u}" style="width:100%;opacity:.45"><div style="position:absolute;inset:0">{ov}</div></div></div>')
     rows=''.join(row(h) for h in hs)
-    open('/tmp/w/sheet.html','w').write(f'<body style="background:#fff;margin:0">{rows}</body>')
+    open('/tmp/w/sheet.html','w',encoding='utf-8').write(f'<meta charset="utf-8"><body style="background:#fff;margin:0">{rows}</body>')
     with sync_playwright() as p:
         b=p.chromium.launch();pg=b.new_page(viewport={'width':1500,'height':800});pg.goto('file:///tmp/w/sheet.html');pg.wait_for_timeout(300);pg.screenshot(path=path,full_page=True);b.close()
 
@@ -171,4 +171,19 @@ def pchart(h,ox,oy,sx,sy,clip=None,xg=1,yg=1,xl=(),yl=(),lines=(),segs=(),pts=()
     for v in yl:b+=line(ay-tick,Y(v),ay+tick,Y(v),1.3)+text(ay-(ylpos if ylpos else 9),Y(v)+4,yf(v),lbl,'end')
     for (x,y,t,*r) in texts:b+=text(X(x),Y(y),t,*r)
     for (x,y,t,*r) in ptexts:b+=text(x,y,t,*r)
+    return svg(h,b+extra,W,H)
+
+def gfig(h,L=(),T=(),C=(),D=(),R=(),lw=2.3,note=None,extra=''):
+    """Geometry in the scan's pixel space. T: (x,y,text[,size]) ; single capital letters are italic."""
+    W,H=img(h).size;b=''
+    for (x1,y1,x2,y2) in L:b+=line(x1,y1,x2,y2,lw,extra='stroke-linecap="round"')
+    for (cx,cy,rx,ry) in C:b+=f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="{INK}" stroke-width="{lw}"/>'
+    for (x,y) in D:b+=dot(x,y,3.6)
+    for (x,y,ux,uy,vx,vy,s) in R:
+        b+=f'<polyline points="{x+ux*s:.1f},{y+uy*s:.1f} {x+(ux+vx)*s:.1f},{y+(uy+vy)*s:.1f} {x+vx*s:.1f},{y+vy*s:.1f}" fill="none" stroke="{INK}" stroke-width="1.5"/>'
+    for t in T:
+        x,y,s=t[0],t[1],t[2];sz=t[3] if len(t)>3 else 15
+        it=(len(s)==1 and s.isalpha()) or (len(s)==2 and s[0].isalpha() and s[1]=='°')
+        b+=text(x,y+sz*.35,s,sz,style='font-style:italic' if it else '')
+    if note:b+=text(W/2,H-6,note,12.5)
     return svg(h,b+extra,W,H)
