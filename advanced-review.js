@@ -232,7 +232,7 @@
     const size = UI.advSize || 10, pages = Math.max(1, Math.ceil(shown.length / size));
     const page = Math.min(Math.max(1, UI.advPage || 1), pages); UI.advPage = page;
     const slice = shown.slice((page - 1) * size, page * size);
-    app.innerHTML = '<div class="ribbon"></div><div class="center"><div class="res adv-res">' +
+    app.innerHTML = '<div class="ribbon"></div><div class="center"><div class="res adv-res"><div class="rclose-wrap"><button class="rclose" data-a="home" title="Close results (Esc)" aria-label="Close results">✕</button></div>' +
       '<h1>Practice Test ' + T.n + '</h1>' +
       '<section class="adv-hero">' + ringSVG(S.total, 400, 1600, 'Estimated total ' + S.total + ' out of 1600') +
       '<div class="adv-hero-main"><div class="adv-hero-l">Estimated score</div>' +
@@ -255,7 +255,6 @@
         '</div><span class="adv-range-txt">' + ((page - 1) * size + 1) + '–' + Math.min(page * size, shown.length) + ' of ' + shown.length +
         '</span>' + (pages > 1 ? pager(shown.length, size, page) : '') + '</div>' :
         '<p class="adv-empty">Nothing to review. Perfect score!</p>') + '</section>' +
-      '<div class="resacts"><button class="btn" data-a="home">Done</button><button class="btn ghost" data-a="again">Start another test</button></div>' +
       '</div></div><div class="ribbon"></div>';
     layout();
   }

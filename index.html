@@ -257,7 +257,10 @@ svg{display:block}
 .cell.rg{background:var(--good);border-color:var(--good);color:#fff}
 .cell.rb2{background:var(--bad);border-color:var(--bad);color:#fff}
 .cell.ru{border-style:dashed;color:var(--ink2)}
-.resacts{display:flex;gap:12px;margin:10px 0 0;flex-wrap:wrap;position:sticky;bottom:0;z-index:5;padding:12px 0;background:linear-gradient(to bottom,transparent,var(--bg) 35%);justify-content:flex-end}
+.rclose-wrap{position:sticky;top:12px;height:0;z-index:20}
+.rclose{position:absolute;top:0;right:-56px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink2);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:opacity .2s,transform .2s,color .15s,border-color .15s}
+.rclose:hover{color:var(--ink);border-color:var(--ink2)}
+@media(max-width:960px){.rclose{right:0;top:-6px}.rclose.away{opacity:0;transform:translateY(-12px);pointer-events:none}.res h1{padding-right:48px}}
 .rv{width:min(1100px,100%);margin:0 auto}
 .rv .info{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;font-size:13.5px;color:var(--ink2)}
 .rv .chip{border:1px solid var(--line);border-radius:14px;padding:2px 12px;font-weight:600}
@@ -828,13 +831,13 @@ function drawResults(app){
     return `<div class="mrow"><h3>${modTitle(k)}<span>${list.filter(id=>isCorrect(BYID[id],T.ans[id])).length} / ${list.length}${(k==='rw2'||k==='m2')?(((k==='rw2'?T.route.rw:T.route.math)==='h')?' · harder module':' · easier module'):''}</span></h3>
     <div class="grid">${list.map((id,i)=>{const ok=isCorrect(BYID[id],T.ans[id]);return `<button class="cell ${ok?'rg':has(T.ans[id])?'rb2':'ru'}" data-a="qrev" data-k="${k}" data-i="${i}" aria-label="Review question ${i+1}">${i+1}</button>`}).join('')}</div></div>`;
   };
-  app.innerHTML=`<div class="ribbon"></div><div class="center"><div class="res"><h1>Practice Test ${T.n}</h1>
+  app.innerHTML=`<div class="ribbon"></div><div class="center"><div class="res"><div class="rclose-wrap"><button class="rclose" data-a="home" title="Close results (Esc)" aria-label="Close results">✕</button></div><h1>Practice Test ${T.n}</h1>
   <div class="scores"><div class="sbox tot"><div class="l">Estimated total</div><div class="v">${S.total}</div><div class="d">out of 1600</div></div>
   <div class="sbox"><div class="l">Reading and Writing</div><div class="v">${S.rw.est}</div><div class="d">${S.rw.correct} / ${S.rw.total} correct</div></div>
   <div class="sbox"><div class="l">Math</div><div class="v">${S.math.est}</div><div class="d">${S.math.correct} / ${S.math.total} correct</div></div></div>
   <p class="note">Scores are rough estimates from your raw results and module route, not official College Board scores. Tap a number to review it.</p>
   ${ORDER.map(mrow).join('')}
-  <div class="resacts"><button class="btn" data-a="home">Done</button><button class="btn ghost" data-a="again">Start another test</button></div></div></div><div class="ribbon"></div>`;
+  </div></div><div class="ribbon"></div>`;
 }
 function qReviewList(){            // with the "To review" filter on, Back / Next walk only the questions that were not answered correctly
   const all=ORDER.filter(k=>T.plan[k]).flatMap(k=>T.plan[k].map((id,i)=>({k,i,id})));
@@ -1175,8 +1178,9 @@ document.addEventListener('click',e=>{
 });
 addEventListener('beforeunload',save);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+(function(){let y=new WeakMap();document.addEventListener('scroll',e=>{const c=e.target,b=document.querySelector('.rclose');if(!b||!c||c.scrollTop===undefined)return;const p=y.get(c)||0,t=c.scrollTop;if(t>p+6&&t>80)b.classList.add('away');else if(t<p-4||t<=80)b.classList.remove('away');y.set(c,t)},true)})();
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){const o=document.querySelector('#ov .pop,.modal'),b=document.querySelector('.resacts [data-a="home"]');closePops();closeModal();if(!o&&b)b.click()}
+  if(e.key==='Escape'){const o=document.querySelector('#ov .pop,.modal'),b=document.querySelector('.rclose');closePops();closeModal();if(!o&&b)b.click()}
   // answer choices are divs (so their text can be selected); keep them keyboard-operable
   else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('choice')&&e.target.dataset.a==='pick'){
     e.preventDefault();A.pick(e.target);
