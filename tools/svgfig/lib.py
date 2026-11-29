@@ -59,11 +59,11 @@ def clipped(body,x0,y0,x1,y1,cid):return f'<clipPath id="{cid}"><rect x="{x0}" y
 def fmt(v):
     s=('%g'%v);return s.replace('-','−')
 def chart(h,xr,yr,xg=None,yg=None,xl=(),yl=(),title=None,xlabel=None,ylabel=None,style='box',
-          lines=(),pts=(),poly_=(),curves=(),bars=(),texts=(),ptr=3.4,lw=1.9,extra='',ml=None,mb=None,mt=None,mr=None,xfmt=None,yfmt=None,xlr=None,minor=None):
+          lines=(),pts=(),poly_=(),curves=(),bars=(),texts=(),ptr=3.4,lw=1.9,extra='',ml=None,mb=None,mt=None,mr=None,xfmt=None,yfmt=None,xlr=None,minor=None,xrot=None):
     W0,H0=img(h).size;S=300/H0;W,H=W0*S,300
-    ml=ml if ml is not None else (46 if (ylabel or style=='box') else 22)
-    mb=mb if mb is not None else ((40+15*xlabel.count('\n')) if xlabel else (40 if style=='box' else 22))
-    mt=mt if mt is not None else ((26+15*title.count('\n')) if title else 14)
+    ml=ml if ml is not None else ((46+18*ylabel.count('\n')) if ylabel else (46 if style=='box' else 22))
+    mb=mb if mb is not None else ((40+18*xlabel.count('\n')) if xlabel else (40 if style=='box' else 22))
+    mt=mt if mt is not None else ((28+18*title.count('\n')) if title else 14)
     mr=mr if mr is not None else 18
     x0,x1,y0,y1=ml,W-mr,mt,H-mb
     X=lambda v:x0+(v-xr[0])/(xr[1]-xr[0])*(x1-x0)
@@ -91,16 +91,19 @@ def chart(h,xr,yr,xg=None,yg=None,xl=(),yl=(),title=None,xlabel=None,ylabel=None
         b+=axes(ox,oy,x0-4,x1+6,y0-6,y1+4);xa,ya=ox,oy
     xf=xfmt or fmt;yf=yfmt or fmt
     for v in xl:
-        b+=line(X(v),ya,X(v),ya+4,1)+text(X(v),ya+(16 if style=='box' else 14),xf(v) if not isinstance(v,str) else v,11)
+        lab=xf(v) if not isinstance(v,str) else v
+        b+=line(X(v),ya,X(v),ya+4,1)+(text(X(v)+4,ya+14,lab,11,'end',rot=-45) if xrot else text(X(v),ya+(16 if style=='box' else 14),lab,11))
     for v in yl:
         b+=line(xa-4,Y(v),xa,Y(v),1)+text(xa-7,Y(v)+4,yf(v),11,'end')
     if title:
         tl=title.split('\n')
-        for i,t in enumerate(tl):b+=text((x0+x1)/2,16+i*15,t,12.5,style='font-weight:600')
+        for i,t in enumerate(tl):b+=text((x0+x1)/2,16+i*18,t,12.5,style='font-weight:600')
     if xlabel:
         xl_=xlabel.split('\n')
-        for i,t in enumerate(xl_):b+=text((x0+x1)/2,H-6-(len(xl_)-1-i)*15,t,12)
-    if ylabel:b+=text(11,(y0+y1)/2,ylabel,12,rot=-90)
+        for i,t in enumerate(xl_):b+=text((x0+x1)/2,H-6-(len(xl_)-1-i)*18,t,12)
+    if ylabel:
+        yl_=ylabel.split('\n')
+        for i,t in enumerate(yl_):b+=text(11+i*18,(y0+y1)/2,t,12,rot=-90)
     if style!='box':b+=text(x1+4,ya+14,'<tspan font-style="italic">x</tspan>',12)+text(xa+11,y0-1,'<tspan font-style="italic">y</tspan>',12)
     for (x,y,t,*r) in texts:b+=text(X(x),Y(y),t,*(r or []))
     return svg(h,b+extra,W,H)
