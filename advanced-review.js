@@ -232,7 +232,7 @@
     const size = UI.advSize || 10, pages = Math.max(1, Math.ceil(shown.length / size));
     const page = Math.min(Math.max(1, UI.advPage || 1), pages); UI.advPage = page;
     const slice = shown.slice((page - 1) * size, page * size);
-    app.innerHTML = '<div class="ribbon"></div><div class="center"><div class="res adv-res"><div class="rclose-wrap"><button class="rclose" data-a="home" title="Close results (Esc)" aria-label="Close results">✕</button></div>' +
+    app.innerHTML = '<div class="ribbon"></div><div class="center"><div class="res adv-res"><div class="rclose-wrap"><button class="rclose" data-a="home" title="Home (Esc)" aria-label="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button></div>' +
       '<h1>Practice Test ' + T.n + '</h1>' +
       '<section class="adv-hero">' + ringSVG(S.total, 400, 1600, 'Estimated total ' + S.total + ' out of 1600') +
       '<div class="adv-hero-main"><div class="adv-hero-l">Estimated score</div>' +
