@@ -546,10 +546,10 @@ const modCorrect=k=>(T.plan[k]||[]).reduce((n,id)=>n+(isCorrect(BYID[id],T.ans[i
    Every question is a 3PL item with its own difficulty b, discrimination a and pseudo-guessing floor c
    (about 0.25 for 4-choice multiple choice, 0 for student-produced response). Ability theta is the maximum-likelihood
    estimate over the whole right/wrong pattern, so a miss on an easy question lowers it more than a miss on a hard one.
-   Theta is mapped onto 200-800 (500 + 85 per unit, so 800 needs theta of about 3.5) and rounded to 10. Item parameters are fixed per question, so every
+   Theta is mapped onto 200-800 (500 + 90 per unit, so 800 needs theta of about 3.3) and rounded to 10. Item parameters are fixed per question, so every
    test is scored on the same calibrated scale. An easier module 2 cannot score above ~550. */
 const IRT={b:{E:-1.15,M:0.05,H:1.2},bSpread:0.35,a:1,aSpread:0.3,guess:0.25,thMin:-4,thMax:4,step:0.02,
-           scaleMid:500,scalePer:85,min:200,max:800};
+           scaleMid:500,scalePer:90,min:200,max:800};
 function hash01(id){let h=2166136261;const s=String(id);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return ((h>>>0)%100000)/100000}
 const itemCache={};
 function itemParams(q){
