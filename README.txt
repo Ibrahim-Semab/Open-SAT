@@ -61,7 +61,7 @@ See bank/index.csv for the question inventory and bank/extraction_notes.txt for 
 QUESTION FORMAT (text edition)
 - Passages, prompts and answer choices are real text; equations, graphs and tables are small picture crops from bank/q.
 - Difficulty is shown only on the post-test review screen, never during the exam.
-- tools/text_pipeline rebuilds bank/meta.js from the PDF text extractions.
+- tools/text_pipeline rebuilds bank/meta.js from PDF text extractions. The source text files were removed from the repo (they were College Board material); to rebuild, place your own extractions in tools/text_pipeline/source/
 
 Question quality check
 * python3 tools/audit_bank.py [--list] checks every picture crop in bank/meta.js against its screenshot in
