@@ -146,7 +146,7 @@ Input: digits . / and a leading - only; one decimal point or one slash (never bo
 6 with a leading minus. Grading: entry must be valid (no zero/empty denominator), then it is correct if it
 matches a stored key, equals the value (any equivalent fraction/decimal that fits), or - for a decimal that
 cannot fit - has exactly four digits (College Board: truncate or round at the fourth digit; a lone leading 0 does not count). Shorter or longer approximations are wrong, e.g. -0.326 for -49/150.
-Not yet done: SPR directions panel, invalid flag in the preview, interval keys for "any value in range" questions.
+Not yet done: invalid flag in the Answer Preview, interval keys for "any value in range" questions.
 
 Rebuilt tables
 --------------
