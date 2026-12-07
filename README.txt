@@ -1,5 +1,5 @@
-Digital SAT Practice
-====================
+Open SAT (Digital SAT practice)
+=========================================
 Open index.html in Chrome, Edge or Safari (double-click, no server needed).
 Keep the "bank" folder next to it.
 

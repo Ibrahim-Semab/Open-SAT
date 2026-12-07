@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Digital SAT Practice</title>
+<title>Open SAT – Free Digital SAT Practice Tests</title>
+<meta name="description" content="Open SAT: free, full-length adaptive Digital SAT practice tests with module routing, score estimates, timed modes and detailed review. Unofficial; not affiliated with College Board.">
+<meta name="theme-color" content="#0b7a6e">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Open SAT">
+<meta property="og:title" content="Open SAT – Free Digital SAT Practice Tests">
+<meta property="og:description" content="Full-length adaptive Digital SAT practice with score estimates and detailed review. Free and unofficial.">
+<meta property="og:image" content="assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Open SAT"><meta name="twitter:description" content="Free, full-length adaptive Digital SAT practice tests.">
 <style>
 :root{
   /* ── palette: change these to re-theme everything ── */
@@ -215,7 +225,7 @@ svg{display:block}
 /* home */
 .home{width:min(620px,100%);margin:auto;padding-top:10px}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}
-.logo{width:42px;height:42px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.5px}
+.logo{width:42px;height:42px;flex:none;color:var(--accent)}
 .home h1{font-size:30px;margin:0;line-height:1.1}
 .home .sub{color:var(--ink2);font-size:14px;margin-top:3px}
 .modes{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
@@ -835,7 +845,7 @@ function drawResults(app){
   <div class="scores"><div class="sbox tot"><div class="l">Estimated total</div><div class="v">${S.total}</div><div class="d">out of 1600</div></div>
   <div class="sbox"><div class="l">Reading and Writing</div><div class="v">${S.rw.est}</div><div class="d">${S.rw.correct} / ${S.rw.total} correct</div></div>
   <div class="sbox"><div class="l">Math</div><div class="v">${S.math.est}</div><div class="d">${S.math.correct} / ${S.math.total} correct</div></div></div>
-  <p class="note">Scores are rough estimates from your raw results and module route, not official College Board scores. Tap a number to review it.</p>
+  <p class="note">Scores are rough estimates from your raw results and module route, not official College Board scores. Open SAT is an independent tool, not affiliated with College Board. Tap a number to review it.</p>
   ${ORDER.map(mrow).join('')}
   </div></div><div class="ribbon"></div>`;
 }
@@ -874,13 +884,13 @@ function drawHome(app){
     const d=new Date(t.finished||t.started);
     return `<div class="hrow"><div><b>Practice Test ${t.n}${modeTag(t)}</b><div class="meta">${d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})} · RW ${S.rw.est} · Math ${S.math.est}</div></div>
     <div class="sc"><b>${S.total}</b><button class="link" data-a="open" data-id="${t.id}">Review</button></div></div>`}).join('');
-  app.innerHTML=`<div class="ribbon"></div><div class="center"><div class="home"><div class="brand"><div class="logo">SAT</div><div><h1>Digital SAT Practice</h1><div class="sub">Full-length adaptive tests</div></div></div>
+  app.innerHTML=`<div class="ribbon"></div><div class="center"><div class="home"><div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="currentColor"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3.5"/><path d="M21 33.5l8 8L44 23" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Open SAT</h1><div class="sub">Free, full-length adaptive practice tests</div></div></div>
   ${cur?`<div class="resume"><div><b>Practice Test ${cur.n} in progress</b>${MODS[cur.mod].name} · Module ${MODS[cur.mod].num}</div><button class="btn" data-a="resumetest">Resume</button></div>`:''}
   <div class="modes"><h2>Test mode</h2><div class="seg" role="radiogroup" aria-label="Test mode">${Object.keys(MODES).map(k=>`<button role="radio" aria-checked="${MODE===k}" class="${MODE===k?'on':''}" data-a="mode" data-k="${k}"><b>${MODES[k].name}</b><span>${MODES[k].note}</span></button>`).join('')}</div></div>
   <div class="startrow"><button class="btn big" data-a="start">Start Practice Test ${(H.n||0)+(cur?1:1)}</button></div>
   <div class="cover"><i style="width:${BANK.length?Math.round(100*seen/BANK.length):0}%"></i></div><div class="covt">${seen} of ${BANK.length} questions seen</div>
   ${rows?`<div class="hist">${rows}</div>`:''}
-  <div class="tiny">${(H.tests.length||cur||seen)?'<button class="link" data-a="reset">Reset history</button>':''}<p class="disc">Practice material based on College Board's Question Bank. Independent study tool; not an official College Board product.</p></div></div></div><div class="ribbon"></div>`;
+  <div class="tiny">${(H.tests.length||cur||seen)?'<button class="link" data-a="reset">Reset history</button>':''}<p class="disc"><b>Open SAT is an independent, free study tool.</b> It is not affiliated with or endorsed by College Board. SAT® is a registered trademark of College Board. Practice questions are based on College Board's public Question Bank, and scores are estimates, not official results.</p></div></div></div><div class="ribbon"></div>`;
 }
 
 /* ═════════════ layout / scale ═════════════ */

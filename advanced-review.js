@@ -237,7 +237,7 @@
       '<section class="adv-hero">' + ringSVG(S.total, 400, 1600, 'Estimated total ' + S.total + ' out of 1600') +
       '<div class="adv-hero-main"><div class="adv-hero-l">Estimated score</div>' +
       '<div class="adv-hero-stats"><span><b class="g">' + right + '</b> correct</span><span><b class="r">' + wrong +
-      '</b> to review</span><span><b>' + pct(right, rows.length) + '</b> accuracy</span></div><p class="adv-fine">Unofficial estimate</p></div></section>' +
+      '</b> to review</span><span><b>' + pct(right, rows.length) + '</b> accuracy</span></div><p class="adv-fine">Unofficial estimate · Open SAT is not affiliated with College Board</p></div></section>' +
       '<div class="adv-cols">' + sectionCard('rw', 'Reading &amp; Writing', S.rw) + sectionCard('math', 'Math', S.math) + '</div>' +
       ((t1, t2) => (t1 || t2) ? '<h2 class="adv-sect">Time · slowest question types</h2><div class="adv-cols">' + t1 + t2 + '</div>' : '')(
         timeCard('rw', 'Reading &amp; Writing'), timeCard('math', 'Math')) +
