@@ -1,5 +1,9 @@
 # Open SAT
 
+> **Project status: not actively monitored.**
+> Open SAT is maintained on a best-effort basis. Issues and pull requests may not be seen, so please **don't expect a reply**.
+> Want to build on it or add features? You're welcome to **fork** this repository and run your own version under the MIT licence.
+
 Free, full-length **adaptive Digital SAT practice tests** in your browser. No sign-up, no server: your history stays in your browser.
 
 - Reading & Writing and Math with the official module structure and adaptive routing
