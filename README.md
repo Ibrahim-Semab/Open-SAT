@@ -15,6 +15,10 @@ Free, full-length **adaptive Digital SAT practice tests** in your browser. No si
 ## Run it
 Open `index.html` in Chrome, Edge or Safari. Keep the `bank/` folder beside it. More notes are in `README.txt`.
 
+## Good to know
+- Your history, in-progress tests and results are saved **in your browser only**. Clearing browser data or switching devices starts you fresh.
+- Some older figures are low-resolution scans from the original material.
+
 ## Disclaimer
 Open SAT is an independent study tool, **not affiliated with or endorsed by College Board**. SAT® is a registered trademark of College Board. Scores are estimates, not official results. See [NOTICE.md](NOTICE.md).
 
