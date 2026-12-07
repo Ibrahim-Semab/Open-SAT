@@ -10,7 +10,7 @@ A bank picture is replaced only if a bitmap of its question's PDF page(s) is the
 and correlation >= 0.6 after resizing both to 200 x 200. The token keeps its width in em; the height follows the
 bitmap's aspect.
 
-The PDFs are on the git branch add-original-pdfs (see README.txt):
+The PDFs are not in this repository; use your own downloaded copies (see README.txt, "Original PDFs"):
     python3 tools/upscale_figures.py --pdf-dir /tmp/pdfs [--apply] [--sheet before_after.png]
 """
 import argparse, glob, hashlib, io, json, os, re, subprocess, sys, tempfile

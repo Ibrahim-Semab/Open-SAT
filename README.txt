@@ -32,22 +32,15 @@ The included bank contains 1,933 unique SAT questions extracted from the three s
 * Math Hard: 340 questions
 * Reading and Writing: 938 questions
 
-Original PDFs (where they are)
-------------------------------
-The three source PDFs are NOT on main. They are about 44 MB, so they are kept out of the deployed site on their own
-git branch of this repository:   add-original-pdfs
-  https://github.com/Ibrahim-Semab/SAT-Simulator/tree/add-original-pdfs
-* Math Easy+Medium_compressed.pdf        (655 questions, 687 pages)
-* Math Hard_compressed.pdf               (340 questions)
-* Reading & Writing_compressed.pdf       (938 questions, 1005 pages)  <- the COMPLETE Reading and Writing bank
-* Reading & Writing All Q&A_compressed.pdf   (753 questions) - the older, incomplete download. It is kept on the branch
-  but nothing uses it any more. Every Reading and Writing question's "p"/"ep" now counts pages of the complete PDF.
-(The 185 Reading and Writing questions that the older PDF lacked were added from the complete PDF with
-tools/pdf_pipeline/add_missing.py; see "Adding questions from a newer PDF" below.)
-Get them without leaving main:
-    git fetch origin add-original-pdfs
-    git show "origin/add-original-pdfs:Math Hard_compressed.pdf" > "Math Hard_compressed.pdf"     (same for the others)
-  or: git checkout origin/add-original-pdfs -- "Math Hard_compressed.pdf"      (puts the file in your working folder)
+Original PDFs (not in this repository)
+--------------------------------------
+The College Board PDFs the bank was built from are NOT part of this repository, and the repo no longer links to them.
+They are College Board material; get them yourself from the College Board's own Question Bank if you want to
+re-run the maintenance tools in tools/. The app itself does not need them.
+Expected file names for the tools (put them in one folder and pass it with --pdf-dir / --pdfs):
+* Math Easy+Medium_compressed.pdf
+* Math Hard_compressed.pdf
+* Reading & Writing_compressed.pdf   (the complete Reading and Writing bank, 938 questions)
 Every question in bank/meta.js records where it came from: "src" is the PDF (Math Easy+Medium, Math Hard or
 Reading & Writing) and "p" to "ep" are its first and last page, counted from 1. Example: question 0ea7ef01 is on
 page 88 of Math Easy+Medium. The pages are vector drawings, so figures can be cropped from them at any resolution.
@@ -106,7 +99,7 @@ Blurry figures (tools/upscale_figures.py)
 Many scatterplots/graphs are only small bitmaps inside the original PDFs (e.g. 140 x 154 px), so they cannot be truly
 sharp. The tool takes the PDF's embedded bitmap (pdfimages), enlarges it 3x, removes JPEG noise, sharpens and stretches
 the contrast, and swaps it in only when it is verifiably the same drawing as the bank picture (dark-ink overlap >= 0.8
-and clearly better than any other bitmap on the page). Run with --pdf-dir (PDFs from the add-original-pdfs branch).
+and clearly better than any other bitmap on the page). Run with --pdf-dir (a folder holding your own copies of the PDFs).
 
 Adding questions from a newer PDF (tools/pdf_pipeline/add_missing.py)
 ---------------------------------------------------------------------

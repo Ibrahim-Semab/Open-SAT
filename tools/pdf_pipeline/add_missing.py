@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Add the Reading & Writing questions that are in the original PDF but not yet in bank/meta.js.
 
-The complete College Board printout is  Reading & Writing_compressed.pdf  (938 questions, 1005 pages) on the git branch
-add-original-pdfs; the older "Reading & Writing All Q&A_compressed.pdf" has only 753 of them.
+The complete College Board printout is  Reading & Writing_compressed.pdf  (938 questions, 1005 pages), which you download yourself; the older "Reading & Writing All Q&A_compressed.pdf" has only 753 of them.
 
     python3 extract.py "Reading & Writing_compressed.pdf" /tmp/pages/rw2          # step 1: page JSON
     python3 add_missing.py --pages /tmp/pages/rw2 --pdf "Reading & Writing_compressed.pdf" [--apply] [--check N]

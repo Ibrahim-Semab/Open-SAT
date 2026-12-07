@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild the figure of questions that tools/fix_bank.py had to park in bank/excluded.json.
 
-The original PDFs are NOT on main: they live on the git branch  add-original-pdfs  (see README.txt, "Original PDFs").
-Fetch them first, e.g.
-    git fetch origin add-original-pdfs
-    mkdir -p /tmp/pdfs && for f in "Math Easy+Medium_compressed.pdf" "Math Hard_compressed.pdf" \
-        "Reading & Writing_compressed.pdf"; do git show "origin/add-original-pdfs:$f" > "/tmp/pdfs/$f"; done
+The original PDFs are not in this repository. Download your own copies from the College Board Question Bank, save them
+in one folder (e.g. /tmp/pdfs) under the names listed in README.txt ("Original PDFs"),
 then run
     python3 tools/restore_figures.py --pdf-dir /tmp/pdfs [--apply]
 
